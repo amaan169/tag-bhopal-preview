@@ -1,0 +1,94 @@
+*{box-sizing:border-box}
+body{--bg:#10120f;--sage:#b0c99b;background:var(--bg);color:#f4f4ef;margin:auto;width:min(92%,1280px);font:16px/1.45 system-ui,sans-serif}
+button,a{color:inherit;font:inherit;background:none;text-decoration:none;border:none;padding:0;cursor:pointer}
+header,nav,.intro,[role=group]{display:flex;align-items:center;justify-content:space-between}
+header{min-height:74px;border-bottom:1px solid #373933;font-size:14px}
+.logo{display:grid;grid-template-columns:40px auto;column-gap:13px;line-height:1.15;font-size:20px;font-weight:600;letter-spacing:-.03em}
+.logo img{grid-row:span 2;border-radius:50%}
+em{font:12px system-ui;color:#bbb}
+nav{gap:4vw;color:#c3c4bc}
+#replay{color:var(--sage);border:1px solid;border-radius:4px;padding:11px 18px}
+a:hover,button:hover,.cta,small,[aria-pressed=true]{color:var(--sage)}
+:focus-visible,.compare:focus-within{outline:3px solid var(--sage);outline-offset:3px}
+#home{overflow:hidden;position:relative;padding:2px 0 40px}
+.scene{position:relative;width:min(85%,144svh);margin:auto;aspect-ratio:1000/506}
+img{display:block;width:100%}
+/* The photo is never cut into visible panels. A dark base exposure rises
+   under five feathered copies of the exact same photograph. Each mask follows
+   the perspective of an existing ceiling strip and its reflected light. */
+.scene{isolation:isolate;overflow:hidden;background:#060706}
+.scene>img{height:100%;object-fit:fill;animation:room-exposure 5.4s linear both}
+.scene:after,.light-pool,.haze,input{position:absolute;inset:0}
+.scene:after{content:'';pointer-events:none;z-index:2;background:linear-gradient(90deg,var(--bg),transparent 8% 92%,var(--bg))}
+.light-pool{
+ pointer-events:none;
+ background:url(garage.webp) center/100% 100% no-repeat;
+ opacity:0;
+ /* Overlapping radial gradients create smoothly feathered, perspective-aligned
+    strips, with faint bounced light below. No rectangular alpha boundaries. */
+ mask-image:
+  radial-gradient(ellipse 6.6% 11.5% at var(--x0) 0%,#000 18%,#000d 42%,#0007 67%,transparent 100%),
+  radial-gradient(ellipse 6.6% 11.5% at var(--x1) 7%,#000 18%,#000d 42%,#0007 67%,transparent 100%),
+  radial-gradient(ellipse 6.6% 11.5% at var(--x2) 14%,#000 18%,#000d 42%,#0007 67%,transparent 100%),
+  radial-gradient(ellipse 7.3% 12.5% at var(--x3) 21%,#000 18%,#000d 42%,#0007 67%,transparent 100%),
+  radial-gradient(ellipse 19% 40% at var(--bounce) 54%,#0005 0%,#0003 26%,#0001 54%,transparent 100%);
+ mask-repeat:no-repeat;
+ animation:strip-warmup 1.05s cubic-bezier(.18,.7,.28,1) var(--on) both,strip-retire .3s linear 5.4s forwards;
+}
+.light-pool:nth-of-type(1){--x0:50%;--x1:50%;--x2:50%;--x3:50%;--bounce:50%;--on:.4s}
+.light-pool:nth-of-type(2){--x0:26%;--x1:29%;--x2:31.6%;--x3:34.5%;--bounce:35%;--on:1.25s}
+.light-pool:nth-of-type(3){--x0:74%;--x1:71%;--x2:68.4%;--x3:65.5%;--bounce:65%;--on:2.05s}
+.light-pool:nth-of-type(4){--x0:3.5%;--x1:8.6%;--x2:13.8%;--x3:19%;--bounce:19%;--on:2.85s}
+.light-pool:nth-of-type(5){--x0:96.5%;--x1:91.4%;--x2:86.2%;--x3:81%;--bounce:81%;--on:3.65s}
+@keyframes strip-warmup{0%{opacity:0}30%{opacity:.49}100%{opacity:1}}
+@keyframes strip-retire{from{opacity:1}to{opacity:0}}
+@keyframes room-exposure{
+ 0%{opacity:.07}10%{opacity:.085}25%{opacity:.17}43%{opacity:.27}
+ 61%{opacity:.44}78%{opacity:.68}91%{opacity:.90}100%{opacity:1}
+}
+.intro{animation:appear 1.2s 3s both}
+@keyframes appear{from{opacity:.03;transform:translateY(5px)}}
+h1,h2,h3{font-size:clamp(32px,3.2vw,48px);font-weight:400;line-height:1.14;letter-spacing:-.035em;margin:10px 0}
+p{color:#bebfb9;margin:0 0 22px}
+.cta{font-weight:600;margin-right:4%}
+aside{font-size:12px;color:#aaa}
+#home aside{margin:3px 7.5% 0;font-size:11px}
+section+section{padding:6vw 0;border-top:1px solid #373933}
+.compare{position:relative;overflow:hidden;--split:50%;aspect-ratio:2.72}
+.compare img{height:100%;object-fit:cover}
+.haze{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+b{position:absolute;top:6%;left:4%;background:#000a;padding:6px 12px;border-radius:18px;font:14px Arial}
+b+b{left:auto;right:4%}
+.divider{position:absolute;top:0;bottom:0;left:var(--split);background:white;width:2px;box-shadow:-12px 0 35px 9px #ffffff38}
+.divider span{position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:black;border-radius:100%;width:46px;line-height:46px;text-align:center;font-size:23px}
+input{width:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.layout{display:grid;grid-template-columns:56% 1fr;gap:4%;align-items:center;margin-top:30px}
+#vehicle{aspect-ratio:1.55;object-fit:cover;object-position:center 55%}
+h3{font-size:clamp(24px,2.5vw,38px);font-weight:500}
+[role=group]{justify-content:start;gap:6%;border-top:1px solid #ffffff24}
+[aria-pressed]{padding:14px 0;font-size:15px}
+[aria-pressed=true]{border-bottom:2px solid}
+#info{min-height:210px}
+.static .light-pool,.static #replay{display:none}
+.static .scene>img{animation:none}
+.static .intro{animation:none}
+@media(max-width:800px){
+header{flex-wrap:wrap;padding:12px 0 0;gap:6px}
+.logo{font-size:15px;grid-template-columns:32px auto;column-gap:7px}
+#replay{font-size:12px;padding:8px}
+nav{order:3;width:100%;justify-content:start;gap:28px}
+nav a{padding:10px 0}
+.scene{width:118%;margin-left:-9%}
+#home aside{margin-left:0}
+.intro,.layout{display:block}
+h1,h2{font-size:clamp(34px,8vw,44px);max-width:15ch;margin:15px 0}
+section+section{padding:50px 0}
+.compare{aspect-ratio:1.2}
+#vehicle{aspect-ratio:1.2;margin-bottom:22px}
+#info{min-height:165px}
+}
+@media(max-width:360px){#replay{font-size:11px;padding:6px}.logo{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.light-pool,#replay{display:none}.intro,.scene>img{animation:none}}
+/* On older browsers, retain the graceful full-photo exposure fade instead of
+   showing unmasked copies of the photograph. */
+@supports not (mask-image:radial-gradient(black,transparent)){.light-pool{display:none}}

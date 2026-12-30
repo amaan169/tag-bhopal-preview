@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex>
+<link rel=preload as=image href=garage.webp fetchpriority=high><title>The Adventure Garage · Bhopal | Private study</title>
+<noscript><style> .light-pool,#replay,input,[role=group]{display:none!important}.intro,.scene>img{animation:none!important}</style></noscript><link rel=stylesheet href="style.css?v=2">
+<header><a class=logo href="#home"><img src=logo.webp alt="">The Adventure Garage<em>Bhopal</em></a><nav><a href="#home">Home</a><a href="#finish">Services</a><a href="#builds">Our work</a></nav><button id=replay>Replay lighting　↻</button></header>
+<main>
+<section id=home>
+<div class=scene>
+<img fetchpriority=high src=garage.webp alt="Concept of a black G63 seen head-on in a detailing bay">
+<span class="light-pool" aria-hidden="true"></span><span class="light-pool" aria-hidden="true"></span><span class="light-pool" aria-hidden="true"></span><span class="light-pool" aria-hidden="true"></span><span class="light-pool" aria-hidden="true"></span>
+</div>
+<aside>Cinematic concept imagery</aside>
+<div class=intro><div><h1>Care without compromise.</h1>
+<p>Paint protection, detailing and bespoke customization in Bhopal.</p></div>
+<a class=cta href="#finish">Explore services　→</a></div>
+</section>
+<section id=finish>
+<div><small>Paint correction &amp; PPF</small><h2>The difference is in the details.</h2>
+<p>Drag to compare the finish before and after polishing, ahead of film application.</p></div>
+<div class=compare>
+<img loading=lazy decoding=async fetchpriority=low src=clean.webp alt="Gloss black paint with a sharp white reflection">
+<img class=haze loading=lazy decoding=async fetchpriority=low src=dirty.webp alt="Swirls and haze on the same door">
+<b>Before</b><b>After</b><div class=divider><span>↔</span></div>
+<input type=range aria-label="Percentage showing before correction" value=50>
+</div><aside>Concept imagery · Simulated comparison</aside></section>
+<section id=builds>
+<div><small>Our work</small><h2>Inside a TAG build.</h2></div>
+<div class=layout><img id=vehicle loading=lazy decoding=async fetchpriority=low src=scorpio.webp alt="TAG Scorpio N project">
+<div><div aria-live=polite id=info><aside>TAG project photography</aside><h3>Mahindra Scorpio N</h3><p>23 upgrades including matte grey PPF, lighting upgrades and a wheel setup.</p></div>
+<div role=group aria-label="Select vehicle"><button aria-pressed=true>Scorpio N</button><button aria-pressed=false>Hilux</button><button aria-pressed=false>Defender</button></div>
+</div></div>
+</section></main>
+<script>
+const range=document.querySelector('input')
+function play(){
+ document.querySelector("#home").getAnimations({subtree:true}).forEach(a=>{a.currentTime=0;a.play()})
+}
+replay.onclick=play
+if(navigator.connection?.saveData || navigator.deviceMemory<=2) document.body.classList.add('static')
+range.oninput=()=>{
+ range.parentElement.style.setProperty('--split',range.value+'%')
+ range.setAttribute('aria-valuetext',range.value+'% before')
+}
+range.oninput()
+const samples=[
+ ['scorpio','Mahindra Scorpio N','23 upgrades including matte grey PPF, lighting upgrades and a wheel setup.'],
+ ['hilux','Toyota Hilux','Matte black paint protection film and a full de-chrome treatment give the body and trim a uniform finish.'],
+ ['defender','Land Rover Defender','Reclining seats with heating, cooling and massage functions, plus a fold-out tray.']
+]
+const choices=document.querySelectorAll('#builds button')
+choices.forEach((button,index)=>button.onclick=()=>{
+ choices.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ const [file,name,description]=samples[index]
+ vehicle.src=file+'.webp'
+ vehicle.alt='TAG project — '+name
+ info.querySelector('h3').textContent=name
+ info.querySelector('p').textContent=description
+})
+</script></html>
